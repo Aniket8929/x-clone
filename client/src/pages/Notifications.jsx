@@ -4,6 +4,8 @@ import Layout from '../components/Layout';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+
 export default function Notifications() {
   const { token } = useAuth();
   const [notifications, setNotifications] = useState([]);
@@ -14,7 +16,7 @@ export default function Notifications() {
     const fetchNotifications = async () => {
       if (!token) return;
       try {
-        const res = await fetch('/api/notifications', {
+        const res = await fetch(`${API_BASE_URL}/api/notifications`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (res.ok) setNotifications(await res.json());
@@ -29,7 +31,7 @@ export default function Notifications() {
 
   const markAllRead = async () => {
     try {
-      await fetch('/api/notifications/read/all', {
+      await fetch(`${API_BASE_URL}/api/notifications/read/all`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });

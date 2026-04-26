@@ -5,6 +5,8 @@ import { useAuth } from '../context/AuthContext';
 import Layout from '../components/Layout';
 import PostCard from '../components/PostCard';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+
 export default function Profile() {
   const { username } = useParams();
   const navigate = useNavigate();
@@ -35,7 +37,7 @@ export default function Profile() {
 
     const fetchUserProfile = async () => {
       try {
-        const res = await fetch(`/api/users/username/${username}`, {
+        const res = await fetch(`${API_BASE_URL}/api/users/username/${username}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
 
@@ -44,7 +46,7 @@ export default function Profile() {
           setProfileUser(userData);
           setIsFollowing(userData.followers?.includes(currentUser._id));
 
-          const statsRes = await fetch(`/api/users/${userData._id}/stats`, {
+          const statsRes = await fetch(`${API_BASE_URL}/api/users/${userData._id}/stats`, {
             headers: { Authorization: `Bearer ${token}` }
           });
           if (statsRes.ok) {
@@ -74,7 +76,7 @@ export default function Profile() {
 
     const fetchPosts = async () => {
       try {
-        const res = await fetch(`/api/posts/user/${profileUser._id}`, {
+        const res = await fetch(`${API_BASE_URL}/api/posts/user/${profileUser._id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
        const data =  await res.json()
@@ -93,7 +95,7 @@ export default function Profile() {
     if (!profileUser) return;
 
     try {
-      const res = await fetch(`/api/users/${profileUser._id}/follow`, {
+      const res = await fetch(`${API_BASE_URL}/api/users/${profileUser._id}/follow`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -123,7 +125,7 @@ export default function Profile() {
 
   const handleSaveProfile = async () => {
     try {
-      const res = await fetch('/api/users/profile', {
+      const res = await fetch(`${API_BASE_URL}/api/users/profile`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

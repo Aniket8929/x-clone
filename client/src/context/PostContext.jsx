@@ -1,6 +1,8 @@
 import { createContext, useContext, useReducer, useCallback, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+
 const PostContext = createContext();
 
 const initialState = {
@@ -45,12 +47,11 @@ export function PostProvider({ children }) {
     if (!token) return;
     dispatch({ type: 'SET_LOADING', payload: true });
     try {
-      const res = await fetch('/api/posts/feed', { headers: getAuthHeaders() });
+      const res = await fetch(`${API_BASE_URL}/api/posts/feed`, { headers: getAuthHeaders() });
       
       if (!res.ok) {
         
         const data = await res.json();
-        console.log(data)
         throw new Error(data.error || 'Failed to fetch feed');
       }
       const data = await res.json();
@@ -64,7 +65,7 @@ export function PostProvider({ children }) {
     if (!token) return { success: false, error: 'Not authenticated' };
     dispatch({ type: 'SET_LOADING', payload: true });
     try {
-      const res = await fetch('/api/posts', {
+      const res = await fetch(`${API_BASE_URL}/api/posts`, {
         method: 'POST',
         headers: getAuthHeaders(),
         body: JSON.stringify({ text })
@@ -81,7 +82,7 @@ export function PostProvider({ children }) {
 
   const likePost = async (postId) => {
     try {
-      const res = await fetch(`/api/posts/${postId}/like`, {
+      const res = await fetch(`${API_BASE_URL}/api/posts/${postId}/like`, {
         method: 'PUT',
         headers: getAuthHeaders()
       });
@@ -98,7 +99,7 @@ export function PostProvider({ children }) {
 
   const repost = async (postId) => {
     try {
-      const res = await fetch(`/api/posts/${postId}/repost`, {
+      const res = await fetch(`${API_BASE_URL}/api/posts/${postId}/repost`, {
         method: 'PUT',
         headers: getAuthHeaders()
       });
@@ -115,7 +116,7 @@ export function PostProvider({ children }) {
 
   const commentPost = async (postId, text) => {
     try {
-      const res = await fetch(`/api/posts/${postId}/comment`, {
+      const res = await fetch(`${API_BASE_URL}/api/posts/${postId}/comment`, {
         method: 'POST',
         headers: getAuthHeaders(),
         body: JSON.stringify({ text })
@@ -135,7 +136,7 @@ export function PostProvider({ children }) {
 
   const deletePost = async (postId) => {
     try {
-      const res = await fetch(`/api/posts/${postId}`, {
+      const res = await fetch(`${API_BASE_URL}/api/posts/${postId}`, {
         method: 'DELETE',
         headers: getAuthHeaders()
       });

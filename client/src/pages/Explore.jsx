@@ -5,6 +5,8 @@ import PostCard from '../components/PostCard';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+
 export default function Explore() {
   const { token } = useAuth();
   const [posts, setPosts] = useState([]);
@@ -16,7 +18,7 @@ export default function Explore() {
   const fetchExplore = async () => {
     if (!token) return;
     try {
-      const res = await fetch('/api/explore', {
+      const res = await fetch(`${API_BASE_URL}/api/explore`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) setPosts(await res.json());
@@ -30,7 +32,7 @@ export default function Explore() {
   const fetchTrendingUsers = async () => {
     if (!token) return;
     try {
-      const res = await fetch('/api/explore/trending/users', {
+      const res = await fetch(`${API_BASE_URL}/api/explore/trending/users`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) setTrendingUsers(await res.json());
@@ -46,7 +48,7 @@ export default function Explore() {
     }
     setLoading(true);
     try {
-      const res = await fetch(`/api/explore/search?q=${encodeURIComponent(searchQuery)}`, {
+      const res = await fetch(`${API_BASE_URL}/api/explore/search?q=${encodeURIComponent(searchQuery)}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) setPosts(await res.json());

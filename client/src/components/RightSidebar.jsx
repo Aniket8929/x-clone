@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+
 export default function RightSidebar() {
   const { token } = useAuth();
   const [suggestedUsers, setSuggestedUsers] = useState([]);
@@ -14,10 +16,10 @@ export default function RightSidebar() {
 
       try {
         const [suggestedRes, trendingRes] = await Promise.all([
-          fetch('/api/users/suggested/users', {
+          fetch(`${API_BASE_URL}/api/users/suggested/users`, {
             headers: { Authorization: `Bearer ${token}` }
           }),
-          fetch('/api/explore/trending/users', {
+          fetch(`${API_BASE_URL}/api/explore/trending/users`, {
             headers: { Authorization: `Bearer ${token}` }
           })
         ]);
